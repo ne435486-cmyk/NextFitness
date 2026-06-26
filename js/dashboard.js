@@ -28,6 +28,12 @@ const Dashboard = {
 
     this.calendar = document.getElementById("dashboard-calendar");
     this.coachMessage = document.getElementById("coach-message");
+    this.objTreino = document.getElementById("obj-treino");
+this.objAgua = document.getElementById("obj-agua");
+this.objDiario = document.getElementById("obj-diario");
+this.objDieta = document.getElementById("obj-dieta");
+this.objetivoBarra = document.getElementById("objetivo-barra");
+this.objetivoTexto = document.getElementById("objetivo-texto");
     this.btnTreinarAgora = document.getElementById("btn-treinar-agora");
   },
 
@@ -67,7 +73,9 @@ const Dashboard = {
     this.renderizarAgua();
     this.renderizarCalendario();
     this.renderizarCoach();
-  },
+    this.renderizarObjetivos();
+
+  }, 
 
   renderizarSaudacao() {
     if (!this.saudacao) return;
@@ -265,4 +273,47 @@ const Dashboard = {
     this.coachMessage.textContent =
       "Continue registrando seus treinos, água e evolução. O Next Fitness vai acompanhar seu progresso.";
   }
+  ,
+renderizarObjetivos() {
+  const hoje = Utils.dataBR();
+
+  const registroHoje = this.diario.find(item => item.data === hoje);
+
+  const treinou = registroHoje?.treinou === true;
+  const diarioRegistrado = !!registroHoje;
+  const dietaOk = registroHoje ? registroHoje.saiuDieta === false : false;
+  const aguaOk = this.calcularProgressoAgua() === 100;
+
+  const objetivos = [
+    { elemento: this.objTreino, ok: treinou, texto: "Treinar hoje" },
+    { elemento: this.objAgua, ok: aguaOk, texto: "Bater meta de água" },
+    { elemento: this.objDiario, ok: diarioRegistrado, texto: "Registrar diário" },
+    { elemento: this.objDieta, ok: dietaOk, texto: "Seguir dieta" }
+  ];
+
+  let concluidos = 0;
+
+  objetivos.forEach(obj => {
+    if (!obj.elemento) return;
+
+    if (obj.ok) {
+      obj.elemento.textContent = `✅ ${obj.texto}`;
+      obj.elemento.classList.add("concluido");
+      concluidos++;
+    } else {
+      obj.elemento.textContent = `⬜ ${obj.texto}`;
+      obj.elemento.classList.remove("concluido");
+    }
+  });
+
+  const progresso = Math.round((concluidos / objetivos.length) * 100);
+
+  if (this.objetivoBarra) {
+    this.objetivoBarra.style.width = `${progresso}%`;
+  }
+
+  if (this.objetivoTexto) {
+    this.objetivoTexto.textContent = `${progresso}% concluído`;
+  }
+}
 };
