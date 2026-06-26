@@ -28,11 +28,21 @@ const Dashboard = {
 
     this.calendar = document.getElementById("dashboard-calendar");
     this.coachMessage = document.getElementById("coach-message");
+    this.btnTreinarAgora = document.getElementById("btn-treinar-agora");
   },
 
   configurarEventos() {
     if (this.btnAddWater) {
       this.btnAddWater.addEventListener("click", () => this.adicionarAgua());
+      if (this.btnTreinarAgora) {
+  this.btnTreinarAgora.addEventListener("click", () => {
+    const botaoTreinarHoje = document.querySelector('[data-page="treinar-hoje"]');
+
+    if (botaoTreinarHoje) {
+      botaoTreinarHoje.click();
+    }
+  });
+}
     }
 
     if (this.btnResetWater) {

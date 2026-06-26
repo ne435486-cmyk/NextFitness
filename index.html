@@ -75,7 +75,7 @@
       <p class="subtitle">Seu painel de evolução, treino, água e foco diário.</p>
     </div>
 
-    <button class="primary-btn">Treinar Agora</button>
+   <button id="btn-treinar-agora" class="primary-btn">Treinar Agora</button>
   </div>
 
   <div class="dashboard-cards">
@@ -142,10 +142,53 @@
   </div>
 </section>
 
-      <section id="perfil" class="page">
-        <h1>Perfil</h1>
-        <p class="subtitle">Dados pessoais, objetivo e evolução.</p>
-      </section>
+    <section id="perfil" class="page">
+  <div class="perfil-header">
+    <div>
+      <span class="badge">Perfil Inteligente</span>
+      <h1>👤 Meu Perfil</h1>
+      <p class="subtitle">Configure seus dados para personalizar todo o Next Fitness.</p>
+    </div>
+  </div>
+
+  <div class="perfil-grid">
+    <div class="perfil-card">
+      <h2>Dados pessoais</h2>
+
+      <div class="form-grid">
+        <input type="text" id="perfil-nome" placeholder="Nome completo">
+        <input type="number" id="perfil-idade" placeholder="Idade">
+        <select id="perfil-sexo">
+          <option value="">Sexo</option>
+          <option value="masculino">Masculino</option>
+          <option value="feminino">Feminino</option>
+        </select>
+        <input type="number" id="perfil-altura" placeholder="Altura em cm">
+        <input type="number" id="perfil-peso" placeholder="Peso em kg">
+
+        <select id="perfil-objetivo">
+          <option value="">Objetivo</option>
+          <option value="emagrecer">Emagrecer</option>
+          <option value="recomposicao">Emagrecer sem perder massa</option>
+          <option value="manter">Manter peso</option>
+          <option value="ganhar">Ganhar massa muscular</option>
+        </select>
+      </div>
+
+      <button id="btn-salvar-perfil" class="primary-btn">Salvar perfil</button>
+    </div>
+
+    <div class="perfil-card perfil-resumo">
+      <h2>Resumo</h2>
+      <div id="perfil-resumo"></div>
+    </div>
+  </div>
+
+  <div class="perfil-card">
+    <h2>📈 Histórico de evolução</h2>
+    <div id="perfil-historico"></div>
+  </div>
+</section>
 
      <section id="calculadora" class="page">
   <h1>Calculadora Fitness</h1>

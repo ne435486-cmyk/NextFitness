@@ -1,0 +1,50 @@
+.perfil-header {
+  margin-bottom: 28px;
+}
+
+.perfil-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.perfil-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.perfil-card h2 {
+  margin-bottom: 18px;
+  color: var(--green-neon);
+}
+
+.perfil-resumo p {
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+.perfil-resumo strong {
+  color: var(--text-main);
+}
+
+.historico-item {
+  background: #10141c;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.historico-item strong {
+  color: var(--green-neon);
+}
+
+@media(max-width: 900px) {
+  .perfil-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
