@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Next Fitness</title>
-
+  <link rel="stylesheet" href="css/calculadora.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/perfil.css">
@@ -68,19 +68,125 @@
     <main class="content">
 
       <section id="dashboard" class="page active-page">
-        <h1>Dashboard</h1>
-        <p class="subtitle">Resumo da sua evolução fitness.</p>
-      </section>
+  <div class="dashboard-header">
+    <div>
+      <span class="badge">Next Fitness v1.1</span>
+      <h1 id="dashboard-saudacao">Bem-vindo 👋</h1>
+      <p class="subtitle">Seu painel de evolução, treino, água e foco diário.</p>
+    </div>
+
+    <button class="primary-btn">Treinar Agora</button>
+  </div>
+
+  <div class="dashboard-cards">
+    <div class="dash-card">
+      <p>Dias treinados</p>
+      <strong id="dash-dias-treinados">0</strong>
+      <span>registros no diário</span>
+    </div>
+
+    <div class="dash-card">
+      <p>Sequência</p>
+      <strong id="dash-sequencia">0</strong>
+      <span>dias seguidos</span>
+    </div>
+
+    <div class="dash-card">
+      <p>Meta de água</p>
+      <strong id="dash-agua">0%</strong>
+      <span>progresso de hoje</span>
+    </div>
+
+    <div class="dash-card">
+      <p>IMC atual</p>
+      <strong id="dash-imc">--</strong>
+      <span>último cálculo</span>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="dashboard-panel">
+      <h2>💧 Água de Hoje</h2>
+
+      <div class="water-area">
+        <div class="water-bottle">
+          <div id="water-level" class="water-level"></div>
+          <span id="water-text">0 ml</span>
+        </div>
+
+        <div class="water-info">
+          <p id="water-goal-text">Meta: faça o cálculo fitness para gerar sua meta.</p>
+
+          <div class="water-actions">
+            <input type="number" id="water-input" placeholder="Ex: 400 ml">
+            <button id="btn-add-water" class="primary-btn">Adicionar</button>
+            <button id="btn-reset-water" class="secondary-btn">Zerar</button>
+          </div>
+
+          <p id="water-message" class="success-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <h2>📅 Calendário do Mês</h2>
+      <p class="subtitle">Verde: treinou | Vermelho: faltou | Cinza: sem registro</p>
+
+      <div id="dashboard-calendar" class="dashboard-calendar"></div>
+    </div>
+  </div>
+
+  <div class="dashboard-panel coach-panel">
+    <h2>🤖 Coach Inteligente</h2>
+    <p id="coach-message">Continue construindo sua evolução. Um dia de cada vez.</p>
+  </div>
+</section>
 
       <section id="perfil" class="page">
         <h1>Perfil</h1>
         <p class="subtitle">Dados pessoais, objetivo e evolução.</p>
       </section>
 
-      <section id="calculadora" class="page">
-        <h1>Calculadora Fitness</h1>
-        <p class="subtitle">IMC, gordura estimada, massa magra, água e calorias.</p>
-      </section>
+     <section id="calculadora" class="page">
+  <h1>Calculadora Fitness</h1>
+  <p class="subtitle">Calcule IMC, gordura estimada, metabolismo, água e metas diárias.</p>
+
+  <div class="calc-container">
+    <div class="calc-form">
+      <input type="number" id="calc-peso" placeholder="Peso em kg">
+      <input type="number" id="calc-altura" placeholder="Altura em cm">
+      <input type="number" id="calc-idade" placeholder="Idade">
+
+      <select id="calc-sexo">
+        <option value="">Sexo</option>
+        <option value="masculino">Masculino</option>
+        <option value="feminino">Feminino</option>
+      </select>
+
+      <select id="calc-atividade">
+        <option value="">Nível de atividade</option>
+        <option value="1.2">Sedentário</option>
+        <option value="1.375">Leve</option>
+        <option value="1.55">Moderado</option>
+        <option value="1.725">Intenso</option>
+      </select>
+
+      <select id="calc-objetivo">
+        <option value="">Objetivo</option>
+        <option value="emagrecer">Emagrecer</option>
+        <option value="recomposicao">Emagrecer sem perder massa</option>
+        <option value="manter">Manter peso</option>
+        <option value="ganhar">Ganhar massa muscular</option>
+      </select>
+
+      <button id="btn-calcular-fitness" class="primary-btn">Calcular agora</button>
+    </div>
+
+    <div id="resultado-calculadora" class="calc-result">
+      <p>Preencha os dados para gerar suas metas.</p>
+    </div>
+  </div>
+</section>
 
       <section id="treinos" class="page">
         <h1>Treinos Recomendados</h1>

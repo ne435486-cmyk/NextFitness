@@ -1,0 +1,374 @@
+/* =====================================================
+   NEXT FITNESS
+   DASHBOARD v1.1.0
+=====================================================*/
+
+.dashboard-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:30px;
+
+    margin-bottom:35px;
+
+}
+
+.dashboard-header h1{
+
+    font-size:2.4rem;
+
+    margin-top:10px;
+
+}
+
+.dashboard-cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+    margin-bottom:35px;
+
+}
+
+.dash-card{
+
+    background:linear-gradient(145deg,#1a1f2b,#10141d);
+
+    border:1px solid rgba(255,255,255,.05);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    transition:.30s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.dash-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:5px;
+
+    height:100%;
+
+    background:#00ff88;
+
+}
+
+.dash-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 0 25px rgba(0,255,136,.20);
+
+}
+
+.dash-card p{
+
+    color:#9CA3AF;
+
+    margin-bottom:15px;
+
+}
+
+.dash-card strong{
+
+    font-size:2.4rem;
+
+    color:#00ff88;
+
+    display:block;
+
+}
+
+.dash-card span{
+
+    color:#777;
+
+    font-size:.90rem;
+
+}
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:25px;
+
+    margin-bottom:30px;
+
+}
+
+.dashboard-panel{
+
+    background:#1A1D24;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    border:1px solid rgba(255,255,255,.05);
+
+}
+
+.dashboard-panel h2{
+
+    margin-bottom:20px;
+
+}
+
+.water-area{
+
+    display:flex;
+
+    gap:40px;
+
+    align-items:center;
+
+}
+
+.water-bottle{
+
+    width:120px;
+
+    height:260px;
+
+    border:5px solid #00ff88;
+
+    border-radius:30px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:#0f1115;
+
+}
+
+.water-bottle::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-18px;
+
+    left:34px;
+
+    width:42px;
+
+    height:20px;
+
+    border-radius:10px 10px 0 0;
+
+    background:#00ff88;
+
+}
+
+.water-level{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:0%;
+
+    background:linear-gradient(
+
+    to top,
+
+    #00c96b,
+
+    #00ff88,
+
+    #7dffd0);
+
+    transition:1s;
+
+}
+
+.water-bottle span{
+
+    position:absolute;
+
+    width:100%;
+
+    text-align:center;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-weight:bold;
+
+    z-index:5;
+
+}
+
+.water-info{
+
+    flex:1;
+
+}
+
+.water-actions{
+
+    display:flex;
+
+    gap:15px;
+
+    margin:20px 0;
+
+}
+
+.success-text{
+
+    color:#00ff88;
+
+    font-weight:bold;
+
+    margin-top:15px;
+
+}
+
+.dashboard-calendar{
+
+    display:grid;
+
+    grid-template-columns:repeat(7,1fr);
+
+    gap:10px;
+
+}
+
+.calendar-day{
+
+    height:55px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:bold;
+
+    background:#2A2F3A;
+
+    transition:.30s;
+
+}
+
+.calendar-day:hover{
+
+    transform:scale(1.05);
+
+}
+
+.calendar-day.today{
+
+    border:2px solid #00ff88;
+
+}
+
+.calendar-day.train{
+
+    background:#00ff88;
+
+    color:#111;
+
+}
+
+.calendar-day.fail{
+
+    background:#ff4d4d;
+
+}
+
+.calendar-day.rest{
+
+    background:#555;
+
+}
+
+.coach-panel{
+
+    margin-top:20px;
+
+    background:linear-gradient(
+
+    145deg,
+
+    #1A1D24,
+
+    #11151d);
+
+}
+
+.coach-panel p{
+
+    margin-top:15px;
+
+    font-size:1.05rem;
+
+    color:#ddd;
+
+    line-height:1.7;
+
+}
+
+/* Responsivo */
+
+@media(max-width:950px){
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.water-area{
+
+flex-direction:column;
+
+}
+
+.dashboard-header{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+}
+
+.water-actions{
+
+flex-direction:column;
+
+}
+
+}

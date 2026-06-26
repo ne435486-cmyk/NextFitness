@@ -1,0 +1,258 @@
+/* ==========================================
+   NEXT FITNESS
+   dashboard.js v1.1.0
+========================================== */
+
+const Dashboard = {
+  iniciar() {
+    this.elementos();
+    this.atualizar();
+    this.configurarEventos();
+  },
+
+  elementos() {
+    this.saudacao = document.getElementById("dashboard-saudacao");
+
+    this.diasTreinados = document.getElementById("dash-dias-treinados");
+    this.sequencia = document.getElementById("dash-sequencia");
+    this.aguaCard = document.getElementById("dash-agua");
+    this.imcCard = document.getElementById("dash-imc");
+
+    this.waterLevel = document.getElementById("water-level");
+    this.waterText = document.getElementById("water-text");
+    this.waterGoalText = document.getElementById("water-goal-text");
+    this.waterInput = document.getElementById("water-input");
+    this.btnAddWater = document.getElementById("btn-add-water");
+    this.btnResetWater = document.getElementById("btn-reset-water");
+    this.waterMessage = document.getElementById("water-message");
+
+    this.calendar = document.getElementById("dashboard-calendar");
+    this.coachMessage = document.getElementById("coach-message");
+  },
+
+  configurarEventos() {
+    if (this.btnAddWater) {
+      this.btnAddWater.addEventListener("click", () => this.adicionarAgua());
+    }
+
+    if (this.btnResetWater) {
+      this.btnResetWater.addEventListener("click", () => this.zerarAgua());
+    }
+  },
+
+  atualizar() {
+    this.usuario = Storage.carregarUsuario();
+    this.perfil = Storage.carregarPerfil();
+    this.diario = Storage.carregarDiario();
+    this.calculos = Storage.carregarCalculos();
+    this.agua = Storage.carregarAgua() || {
+      data: Utils.dataBR(),
+      consumidoMl: 0,
+      metaMl: 0
+    };
+
+    this.verificarDiaAgua();
+    this.renderizarSaudacao();
+    this.renderizarCards();
+    this.renderizarAgua();
+    this.renderizarCalendario();
+    this.renderizarCoach();
+  },
+
+  renderizarSaudacao() {
+    if (!this.saudacao) return;
+
+    const hora = new Date().getHours();
+    let texto = "Bem-vindo";
+
+    if (hora < 12) texto = "Bom dia";
+    else if (hora < 18) texto = "Boa tarde";
+    else texto = "Boa noite";
+
+    const nome =
+      this.perfil?.nome ||
+      this.usuario?.nome ||
+      "Atleta";
+
+    this.saudacao.textContent = `${texto}, ${nome} 👋`;
+  },
+
+  renderizarCards() {
+    const totalTreinos = this.diario.filter(item => item.treinou).length;
+    const sequenciaAtual = this.calcularSequencia();
+    const progressoAgua = this.calcularProgressoAgua();
+
+    if (this.diasTreinados) this.diasTreinados.textContent = totalTreinos;
+    if (this.sequencia) this.sequencia.textContent = sequenciaAtual;
+    if (this.aguaCard) this.aguaCard.textContent = `${progressoAgua}%`;
+    if (this.imcCard) this.imcCard.textContent = this.calculos?.imc || "--";
+  },
+
+  verificarDiaAgua() {
+    const hoje = Utils.dataBR();
+
+    if (this.agua.data !== hoje) {
+      this.agua = {
+        data: hoje,
+        consumidoMl: 0,
+        metaMl: this.calculos?.aguaMl || this.agua.metaMl || 0
+      };
+
+      Storage.salvarAgua(this.agua);
+    }
+
+    if ((!this.agua.metaMl || this.agua.metaMl === 0) && this.calculos?.aguaMl) {
+      this.agua.metaMl = this.calculos.aguaMl;
+      Storage.salvarAgua(this.agua);
+    }
+  },
+
+  calcularProgressoAgua() {
+    if (!this.agua.metaMl || this.agua.metaMl <= 0) return 0;
+
+    const progresso = (this.agua.consumidoMl / this.agua.metaMl) * 100;
+
+    return Math.min(Math.round(progresso), 100);
+  },
+
+  renderizarAgua() {
+    const progresso = this.calcularProgressoAgua();
+
+    if (this.waterLevel) {
+      this.waterLevel.style.height = `${progresso}%`;
+    }
+
+    if (this.waterText) {
+      this.waterText.textContent = `${this.agua.consumidoMl || 0} ml`;
+    }
+
+    if (this.waterGoalText) {
+      if (!this.agua.metaMl || this.agua.metaMl === 0) {
+        this.waterGoalText.textContent =
+          "Meta: faça o cálculo fitness para gerar sua meta.";
+      } else {
+        this.waterGoalText.textContent =
+          `Meta: ${this.agua.consumidoMl} ml / ${this.agua.metaMl} ml`;
+      }
+    }
+
+    if (this.waterMessage) {
+      if (!this.agua.metaMl || this.agua.metaMl === 0) {
+        this.waterMessage.textContent = "";
+      } else if (this.agua.consumidoMl >= this.agua.metaMl) {
+        this.waterMessage.textContent =
+          "🎉 Parabéns! Você completou sua meta de água hoje!";
+      } else {
+        const falta = this.agua.metaMl - this.agua.consumidoMl;
+        this.waterMessage.textContent =
+          `Faltam ${falta} ml para bater sua meta.`;
+      }
+    }
+  },
+
+  adicionarAgua() {
+    const quantidade = Number(this.waterInput.value);
+
+    if (!quantidade || quantidade <= 0) {
+      Utils.aviso("Digite a quantidade em ml. Ex: 400");
+      return;
+    }
+
+    if (!this.agua.metaMl || this.agua.metaMl === 0) {
+      Utils.aviso("Faça primeiro o cálculo fitness para gerar sua meta de água.");
+      return;
+    }
+
+    this.agua.consumidoMl += quantidade;
+
+    if (this.agua.consumidoMl > this.agua.metaMl) {
+      this.agua.consumidoMl = this.agua.metaMl;
+    }
+
+    Storage.salvarAgua(this.agua);
+
+    this.waterInput.value = "";
+    this.atualizar();
+  },
+
+  zerarAgua() {
+    this.agua.consumidoMl = 0;
+    Storage.salvarAgua(this.agua);
+    this.atualizar();
+  },
+
+  renderizarCalendario() {
+    if (!this.calendar) return;
+
+    this.calendar.innerHTML = "";
+
+    const hoje = new Date();
+    const ano = hoje.getFullYear();
+    const mes = hoje.getMonth();
+    const ultimoDia = new Date(ano, mes + 1, 0).getDate();
+
+    for (let dia = 1; dia <= ultimoDia; dia++) {
+      const data = new Date(ano, mes, dia);
+      const dataBR = Utils.dataBR(data);
+
+      const registro = this.diario.find(item => item.data === dataBR);
+
+      const div = document.createElement("div");
+      div.className = "calendar-day";
+      div.textContent = dia;
+      div.title = dataBR;
+
+      if (dia === hoje.getDate()) {
+        div.classList.add("today");
+      }
+
+      if (registro) {
+        if (registro.treinou) div.classList.add("train");
+        else div.classList.add("fail");
+      }
+
+      this.calendar.appendChild(div);
+    }
+  },
+
+  calcularSequencia() {
+    const registros = [...this.diario].reverse();
+
+    let sequencia = 0;
+
+    for (const item of registros) {
+      if (item.treinou) sequencia++;
+      else break;
+    }
+
+    return sequencia;
+  },
+
+  renderizarCoach() {
+    if (!this.coachMessage) return;
+
+    const progressoAgua = this.calcularProgressoAgua();
+    const sequencia = this.calcularSequencia();
+
+    if (progressoAgua === 100) {
+      this.coachMessage.textContent =
+        "Excelente! Sua meta de água foi concluída hoje. Continue assim.";
+      return;
+    }
+
+    if (sequencia >= 7) {
+      this.coachMessage.textContent =
+        `Você está com ${sequencia} dias de sequência. Isso é constância de verdade.`;
+      return;
+    }
+
+    if (this.diario.length === 0) {
+      this.coachMessage.textContent =
+        "Comece registrando seu primeiro treino. Toda evolução começa com o primeiro passo.";
+      return;
+    }
+
+    this.coachMessage.textContent =
+      "Continue registrando seus treinos, água e evolução. O Next Fitness vai acompanhar seu progresso.";
+  }
+};
