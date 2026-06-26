@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Fitness</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/perfil.css">
+  <link rel="stylesheet" href="css/treino.css">
+  <link rel="stylesheet" href="css/diario.css">
+  <link rel="stylesheet" href="css/dieta.css">
+  <link rel="stylesheet" href="css/noticias.css">
+  <link rel="stylesheet" href="css/configuracoes.css">
+  <link rel="stylesheet" href="css/responsivo.css">
+</head>
+<body>
+
+  <section id="login-page" class="login-page">
+    <div class="login-card">
+      <h1>Next <span>Fitness</span></h1>
+      <p>Seu aplicativo pessoal de treino, dieta e evolução.</p>
+
+      <input type="text" id="login-name" placeholder="Nome de usuário">
+      <input type="password" id="login-password" placeholder="Senha">
+
+      <button id="btn-login">Entrar</button>
+
+      <small>Primeiro acesso? Sua conta será criada automaticamente.</small>
+    </div>
+  </section>
+
+  <section id="app" class="app hidden">
+
+    <aside class="sidebar">
+      <div class="user-box">
+        <label for="profile-photo-input">
+          <div class="photo-circle">
+            <img id="profile-photo" src="" alt="Foto de perfil">
+            <span id="photo-placeholder">👤</span>
+          </div>
+        </label>
+
+        <input type="file" id="profile-photo-input" accept="image/*" hidden>
+
+        <h2 id="sidebar-user-name">Usuário</h2>
+        <p>Next Fitness</p>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-btn active" data-page="dashboard">🏠 Dashboard</button>
+        <button class="menu-btn" data-page="perfil">👤 Perfil</button>
+        <button class="menu-btn" data-page="calculadora">📊 Calculadora</button>
+        <button class="menu-btn" data-page="treinos">💪 Treinos</button>
+        <button class="menu-btn" data-page="montar-treino">🏋️ Montar Treino</button>
+        <button class="menu-btn" data-page="treinar-hoje">✅ Treinar Hoje</button>
+        <button class="menu-btn" data-page="dieta">🥗 Dieta</button>
+        <button class="menu-btn" data-page="receitas">🍳 Receitas</button>
+        <button class="menu-btn" data-page="diario">📅 Diário</button>
+        <button class="menu-btn" data-page="noticias">📰 Notícias</button>
+        <button class="menu-btn" data-page="configuracoes">⚙️ Configurações</button>
+      </nav>
+
+      <button id="btn-logout" class="logout-btn">Sair</button>
+    </aside>
+
+    <main class="content">
+
+      <section id="dashboard" class="page active-page">
+        <h1>Dashboard</h1>
+        <p class="subtitle">Resumo da sua evolução fitness.</p>
+      </section>
+
+      <section id="perfil" class="page">
+        <h1>Perfil</h1>
+        <p class="subtitle">Dados pessoais, objetivo e evolução.</p>
+      </section>
+
+      <section id="calculadora" class="page">
+        <h1>Calculadora Fitness</h1>
+        <p class="subtitle">IMC, gordura estimada, massa magra, água e calorias.</p>
+      </section>
+
+      <section id="treinos" class="page">
+        <h1>Treinos Recomendados</h1>
+        <p class="subtitle">Treinos automáticos de acordo com seu objetivo.</p>
+      </section>
+
+      <section id="montar-treino" class="page">
+        <h1>Montar Treino</h1>
+        <p class="subtitle">Crie, edite e salve seus próprios treinos.</p>
+      </section>
+
+      <section id="treinar-hoje" class="page">
+        <h1>Treinar Hoje</h1>
+        <p class="subtitle">Escolha um treino e marque exercício por exercício.</p>
+      </section>
+
+      <section id="dieta" class="page">
+        <h1>Dieta</h1>
+        <p class="subtitle">Sugestões alimentares conforme seu perfil.</p>
+      </section>
+
+      <section id="receitas" class="page">
+        <h1>Receitas Fitness</h1>
+        <p class="subtitle">Receitas simples para seu objetivo.</p>
+      </section>
+
+      <section id="diario" class="page">
+        <h1>Diário Fitness</h1>
+        <p class="subtitle">Registre treino, dieta, água e observações do dia.</p>
+      </section>
+
+      <section id="noticias" class="page">
+        <h1>Notícias e Aulas</h1>
+        <p class="subtitle">Vídeos, conteúdos e links sobre treino e dieta.</p>
+      </section>
+
+      <section id="configuracoes" class="page">
+        <h1>Configurações</h1>
+        <p class="subtitle">Backup, tema, dados e preferências.</p>
+      </section>
+
+    </main>
+  </section>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/perfil.js"></script>
+  <script src="js/calculadora.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/treino.js"></script>
+  <script src="js/montarTreino.js"></script>
+  <script src="js/treinarHoje.js"></script>
+  <script src="js/diario.js"></script>
+  <script src="js/dieta.js"></script>
+  <script src="js/receitas.js"></script>
+  <script src="js/noticias.js"></script>
+  <script src="js/configuracoes.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
