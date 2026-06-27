@@ -57,26 +57,25 @@ this.objetivoTexto = document.getElementById("objetivo-texto");
   },
 
   atualizar() {
-    this.usuario = Storage.carregarUsuario();
-    this.perfil = Storage.carregarPerfil();
-    this.diario = Storage.carregarDiario();
-    this.calculos = Storage.carregarCalculos();
-    this.agua = Storage.carregarAgua() || {
-      data: Utils.dataBR(),
-      consumidoMl: 0,
-      metaMl: 0
-    };
+    
+  this.usuario = Storage.carregarUsuario();
+  this.perfil = Storage.carregarPerfil();
+  this.diario = Storage.carregarDiario();
+  this.calculos = Storage.carregarCalculos();
+  this.agua = Storage.carregarAgua() || {
+    data: Utils.dataBR(),
+    consumidoMl: 0,
+    metaMl: 0
+  };
 
-    this.verificarDiaAgua();
-    this.renderizarSaudacao();
-    this.renderizarCards();
-    this.renderizarAgua();
-    this.renderizarCalendario();
-    this.renderizarCoach();
-    this.renderizarObjetivos();
-
-  }, 
-
+  this.verificarDiaAgua();
+  this.renderizarSaudacao();
+  this.renderizarCards();
+  this.renderizarAgua();
+  this.renderizarCalendario();
+  this.renderizarCoach();
+  this.renderizarObjetivos();
+},
   renderizarSaudacao() {
     if (!this.saudacao) return;
 
@@ -246,34 +245,64 @@ this.objetivoTexto = document.getElementById("objetivo-texto");
     return sequencia;
   },
 
+
+
   renderizarCoach() {
-    if (!this.coachMessage) return;
+  if (!this.coachMessage) return;
 
-    const progressoAgua = this.calcularProgressoAgua();
-    const sequencia = this.calcularSequencia();
+  const hoje = Utils.dataBR();
+  const registroHoje = this.diario.find(item => item.data === hoje);
 
-    if (progressoAgua === 100) {
-      this.coachMessage.textContent =
-        "Excelente! Sua meta de água foi concluída hoje. Continue assim.";
-      return;
-    }
+  const progressoAgua = this.calcularProgressoAgua();
+  const sequencia = this.calcularSequencia();
 
-    if (sequencia >= 7) {
-      this.coachMessage.textContent =
-        `Você está com ${sequencia} dias de sequência. Isso é constância de verdade.`;
-      return;
-    }
+  const nome =
+    this.perfil?.nome ||
+    this.usuario?.nome ||
+    "atleta";
 
-    if (this.diario.length === 0) {
-      this.coachMessage.textContent =
-        "Comece registrando seu primeiro treino. Toda evolução começa com o primeiro passo.";
-      return;
-    }
+  if (!this.calculos) {
+    this.coachMessage.textContent =
+      `${nome}, faça seu cálculo fitness para o Next Fitness gerar metas de água, IMC e recomendações personalizadas.`;
+    return;
+  }
+
+  if (!registroHoje) {
+    this.coachMessage.textContent =
+      `${nome}, hoje você ainda não registrou seu treino ou diário. Comece marcando sua rotina para acompanhar sua evolução.`;
+    return;
+  }
+
+  if (registroHoje.treinou && progressoAgua === 100) {
+    this.coachMessage.textContent =
+      `Excelente, ${nome}! Você treinou e completou sua meta de água hoje. Esse é o tipo de constância que gera resultado.`;
+    return;
+  }
+
+  if (registroHoje.treinou && progressoAgua < 100) {
+    const falta = this.agua.metaMl - this.agua.consumidoMl;
 
     this.coachMessage.textContent =
-      "Continue registrando seus treinos, água e evolução. O Next Fitness vai acompanhar seu progresso.";
+      `Bom treino, ${nome}! Agora falta beber ${falta} ml de água para completar sua meta de hoje.`;
+    return;
   }
-  ,
+
+  if (!registroHoje.treinou && progressoAgua === 100) {
+    this.coachMessage.textContent =
+      `${nome}, sua água está em dia. Agora tente registrar um treino ou uma atividade para manter sua sequência.`;
+    return;
+  }
+
+  if (sequencia >= 7) {
+    this.coachMessage.textContent =
+      `Você está com ${sequencia} dias de sequência, ${nome}. Continue protegendo esse ritmo.`;
+    return;
+  }
+
+  this.coachMessage.textContent =
+    `${nome}, mantenha o foco hoje: registre seu treino, acompanhe sua água e atualize seu diário.`;
+},
+
 renderizarObjetivos() {
   const hoje = Utils.dataBR();
 
@@ -316,4 +345,5 @@ renderizarObjetivos() {
     this.objetivoTexto.textContent = `${progresso}% concluído`;
   }
 }
+
 };
