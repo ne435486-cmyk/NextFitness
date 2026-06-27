@@ -39,8 +39,10 @@ this.objetivoTexto = document.getElementById("objetivo-texto");
 
   configurarEventos() {
     if (this.btnAddWater) {
-      this.btnAddWater.addEventListener("click", () => this.adicionarAgua());
-      if (this.btnTreinarAgora) {
+  this.btnAddWater.addEventListener("click", () => this.adicionarAgua());
+}
+
+if (this.btnTreinarAgora) {
   this.btnTreinarAgora.addEventListener("click", () => {
     const botaoTreinarHoje = document.querySelector('[data-page="treinar-hoje"]');
 
@@ -49,8 +51,6 @@ this.objetivoTexto = document.getElementById("objetivo-texto");
     }
   });
 }
-    }
-
     if (this.btnResetWater) {
       this.btnResetWater.addEventListener("click", () => this.zerarAgua());
     }

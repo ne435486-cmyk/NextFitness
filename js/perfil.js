@@ -119,10 +119,19 @@ const Perfil = {
 
       Storage.salvarPerfil(perfil);
 
-      this.renderizarFoto(perfil);
+if (App.usuarioAtual) {
+  App.usuarioAtual.perfil = perfil;
+  Storage.salvarUsuario(App.usuarioAtual);
+}
 
-      Utils.sucesso("Foto atualizada!");
-    };
+this.renderizarFoto(perfil);
+
+if (typeof Dashboard !== "undefined") {
+  Dashboard.atualizar();
+}
+
+Utils.sucesso("Foto atualizada!");
+}
 
     leitor.readAsDataURL(arquivo);
   },
